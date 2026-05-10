@@ -1,26 +1,159 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: oklch(0.985 0.018 88);
+  --foreground: oklch(0.13 0.015 88);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.13 0.015 88);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.13 0.015 88);
+
+  --primary: oklch(0.86 0.18 88);
+  --primary-foreground: oklch(0.1 0.01 88);
+
+  --secondary: oklch(0.17 0.015 88);
+  --secondary-foreground: oklch(0.98 0.02 88);
+
+  --muted: oklch(0.94 0.03 88);
+  --muted-foreground: oklch(0.42 0.02 88);
+
+  --accent: oklch(0.9 0.16 88);
+  --accent-foreground: oklch(0.12 0.015 88);
+
+  --destructive: oklch(0.58 0.22 27);
+
+  --border: oklch(0.88 0.035 88);
+  --input: oklch(0.9 0.03 88);
+  --ring: oklch(0.82 0.18 88);
+
+  --radius: 1.15rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--foreground);
+    background:
+      radial-gradient(circle at 8% 0%, rgba(255, 204, 0, 0.35), transparent 30%),
+      radial-gradient(circle at 92% 8%, rgba(0, 0, 0, 0.16), transparent 32%),
+      radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.15), transparent 34%),
+      linear-gradient(180deg, #fffdf1 0%, #fff7cf 45%, #fffaf0 100%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.premium-page-bg {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(255, 204, 0, 0.35), transparent 30%),
+    radial-gradient(circle at 92% 8%, rgba(0, 0, 0, 0.16), transparent 32%),
+    radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.15), transparent 34%),
+    linear-gradient(180deg, #fffdf1 0%, #fff7cf 45%, #fffaf0 100%);
+}
+
+.premium-hero {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 204, 0, 0.4), transparent 27%),
+    radial-gradient(circle at 16% 86%, rgba(255, 255, 255, 0.16), transparent 30%),
+    linear-gradient(135deg, #030303 0%, #111111 42%, #3d2e00 75%, #b8860b 100%);
+}
+
+.premium-button {
+  background: linear-gradient(135deg, #ffcc00, #f5a400);
+  color: #111111;
+  font-weight: 900;
+  box-shadow: 0 18px 42px rgba(245, 164, 0, 0.34);
+}
+
+.premium-button:hover {
+  background: linear-gradient(135deg, #f5a400, #ffcc00);
+  color: #111111;
+}
+
+.premium-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 204, 0, 0.28);
+  box-shadow: 0 24px 65px rgba(17, 17, 17, 0.1);
+}
+
+.premium-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 204, 0, 0.3);
+  box-shadow: 0 14px 45px rgba(17, 17, 17, 0.08);
+}
+
+.gt-dark-card {
+  background:
+    radial-gradient(circle at top right, rgba(255, 204, 0, 0.24), transparent 30%),
+    linear-gradient(135deg, #050505, #1c1605);
+  color: white;
+}
+
+.gt-gold-text {
+  color: #ffcc00;
+}
+
+.gt-gold-border {
+  border-color: rgba(255, 204, 0, 0.5);
+}
+
+button,
+a {
+  transition: all 0.22s ease;
+}
+
+::selection {
+  background: #ffcc00;
+  color: #111111;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff7cf;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffcc00, #f5a400);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d99b00;
 }
